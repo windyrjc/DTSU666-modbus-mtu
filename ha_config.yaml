@@ -1,0 +1,17 @@
+sensor:
+  - platform: rest
+    name: "energy.current_power"
+    resource: "http://{your_ip}:9999/api/power"
+    value_template: "{{ value_json.value }}"
+    unit_of_measurement: "W"
+    device_class: "power"
+    scan_interval: 5
+
+  - platform: rest
+    name: "energy.total_kwh"
+    resource: "http://{your_ip}:9999/api/energy"
+    value_template: "{{ value_json.value }}"
+    unit_of_measurement: "kWh"
+    device_class: "energy"
+    state_class: "total_increasing"
+    scan_interval: 60
